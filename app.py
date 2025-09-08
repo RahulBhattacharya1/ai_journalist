@@ -156,7 +156,8 @@ def offline_generate(topic: str, tone: str, seed: int):
     rng = random.Random(seed + len(topic) + len(tone))
     shuffled = OFFLINE_ARTICLES.copy()
     rng.shuffle(shuffled)
-    return shuffled[:5]
+    # Wrap tuples into Article dataclasses
+    return [Article(headline=h, category=c, summary=s) for h, c, s in shuffled[:5]]
 
 # ======================= OpenAI Call =======================
 def call_openai(model: str, topic: str, tone: str, length: str, temp: float, max_tokens: int):
